@@ -68,7 +68,7 @@ def from_electrostatic_energy_workchain(
         MembraneRefs, MoleculeRefs, SoftwareVersions,
     )
 
-    EV_TO_KJMOL = 96.485
+    EV_TO_KJMOL = 96.48533695  # CODATA 2018, matches tracy
     missing_fields: list[str] = []
     diagnostics: list[str] = []
 
@@ -86,7 +86,7 @@ def from_electrostatic_energy_workchain(
     mol_wc = _trace_to_workchain(params_node, "MoleculeChargeDistribution")
     smiles_str = None
     formal_charge = 0
-    solvent_key = report.get("charges_model", "resp")   # fallback; overwritten below
+    solvent_key = "vacuum"  # sensible fallback; overwritten below when traceable
 
     if mol_wc is not None:
         if hasattr(mol_wc.inputs, "smiles"):
@@ -95,14 +95,22 @@ def from_electrostatic_energy_workchain(
         formal_charge = protocol.get("tracy", {}).get("charge", 0)
 
         # Find which solvent's output_parameters matches our input
+        found_solvent = False
         if hasattr(mol_wc.outputs, "results"):
             for key in mol_wc.outputs.results:
                 try:
                     if mol_wc.outputs.results[key].output_parameters.id == params_node.id:
                         solvent_key = key
+                        found_solvent = True
                         break
                 except Exception:
                     pass
+        if not found_solvent:
+            diagnostics.append(
+                "Could not match output_parameters to a solvent in "
+                "MoleculeChargeDistributionWorkChain.outputs.results; "
+                f"defaulting solvent_key to '{solvent_key}'"
+            )
 
     if smiles_str is None:
         missing_fields.append("molecule.smiles")

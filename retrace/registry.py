@@ -58,7 +58,7 @@ class Registry:
             )
 
         record_dir = self._records_dir / str(record.id)
-        record_dir.mkdir(parents=True, exist_ok=False)
+        record_dir.mkdir(parents=True, exist_ok=True)
         record.to_yaml(record_dir / "metadata.yaml")
 
         if arrays:
@@ -105,8 +105,9 @@ class Registry:
                     try:
                         rec = InteractionRecord.from_yaml(meta)
                         index[str(rec.id)] = rec.scientific_hash
-                    except Exception:
-                        pass
+                    except Exception as exc:
+                        import warnings
+                        warnings.warn(f"Skipping unreadable record at {meta}: {exc}")
         self._save_index(index)
         return index
 
