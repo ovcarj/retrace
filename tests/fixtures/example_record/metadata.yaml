@@ -1,0 +1,52 @@
+id: 00000000-0000-0000-0000-000000000001
+schema_version: '0.1.0'
+scientific_hash: ''
+created_at: '2026-06-02T12:00:00+00:00'
+molecule:
+  remolecule_uuid: null
+  remolecule_scientific_hash: null
+  inchikey: LFQSCWFLJHTTHZ-UHFFFAOYSA-N
+  smiles: CCO
+  formula: C2H6O
+  formal_charge: 0
+  solvent_key: vacuum
+  charges_model: resp
+membrane:
+  remembrane_uuid: null
+  remembrane_scientific_hash: null
+  composition_label: POPC:128
+  force_field: CHARMM36m
+  potential_axis: z
+  aiida_compute_potential_wc_uuid: null
+results:
+  n_atoms: 9
+  positive_dipole:
+    min_z_nm: 5.640
+    min_energy_eV: -0.02723
+    min_energy_kJmol: -2.627
+    max_z_nm: 2.290
+    max_energy_eV: 0.02693
+    max_energy_kJmol: 2.598
+    dipole_magnitude_D: 1.597
+    dipole_direction: [-0.528, 0.568, -0.632]
+  negative_dipole:
+    min_z_nm: 2.182
+    min_energy_eV: -0.02786
+    min_energy_kJmol: -2.688
+    max_z_nm: 5.571
+    max_energy_eV: 0.02685
+    max_energy_kJmol: 2.590
+    dipole_magnitude_D: 1.597
+    dipole_direction: [-0.528, 0.568, -0.632]
+protocols: {}
+artifacts: {}
+software:
+  retrace_version: '0.1.0'
+  tracy_version: null
+  aiida_core_version: null
+  python_version: '3.11.0'
+aiida_refs:
+  profile: null
+  electrostatic_energy_wc: null
+tags: []
+notes: ''
